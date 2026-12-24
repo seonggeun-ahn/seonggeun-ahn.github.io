@@ -9,7 +9,7 @@ lang: ko
 
 현재 [UNIST 인공지능대학원(AIGS)](https://aigs.unist.ac.kr/)에서 [Sangwoong Yoon](https://swyoon.github.io/) 교수님의 지도 아래 [AGA Lab](https://aga-lab-ai.github.io/) 소속으로 석사과정을 밟고 있습니다.
 
-fundamental한 AI에 관심이 많고, 강화학습을 공부하고 있습니다 🤖. 현실 세계와 상호작용하며 스스로 행동하는 능동적인 에이전트라는 개념 자체에 매력을 느낍니다. 아직 배워가는 단계입니다!
+AI4Science 분야에 대해 공부중이고, 도메인 지식과 방법론을 함께 활용하는 연구에 흥미를 느끼며 공부하고 있습니다 🤖. 아직 배워가는 단계입니다!
 
 문제 해결이라는 키워드를 좋아합니다. 꼭 공학이 아니더라도요. 다양한 분야의 문제 해결 방식을 직접 경험해보고 싶어 여러 학과를 두루 밟았습니다. [산업공학](https://ie.unist.ac.kr/ie/index.do)에서는 시스템적 사고를, [디자인](https://hcdt.unist.ac.kr/home/)에서는 사람과 기술을 연결하는 방식을, [경영과학](https://business.unist.ac.kr/business/index.do)에서는 조직 관점의 문제 해결 방법론을 배웠습니다. 약 2년간 [UNIST 학부 총학생회](https://www.instagram.com/unistusc/) 대표를 맡으며 직접 학교 문제를 해결하기도 했습니다 🏫.
 
