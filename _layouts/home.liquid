@@ -1,0 +1,79 @@
+---
+layout: default
+---
+{%- comment -%}
+  Two-column home page: profile (photo, buttons, email) on the left, bio on the right.
+  Stacks into one column on small screens (see _sass/_custom.scss, .home-*).
+  Facts come from _data/profile.yml; the bio is the page content, so another language
+  only needs a new page with this layout and its own `lang`.
+{%- endcomment -%}
+{% assign profile = site.data.profile %}
+<div class="home">
+  <header class="home-header">
+    <h1 class="home-name">{{ profile.name }}</h1>
+  </header>
+
+  <div class="home-grid">
+    <aside class="home-profile">
+      {% assign profile_image_path = profile.image | prepend: 'assets/img/' %}
+      {%
+        include figure.liquid loading="eager" path=profile_image_path class="home-photo" sizes="240px" alt=profile.name width="240" height="240"
+        cache_bust=true
+      %}
+
+      <div class="home-buttons">
+        {% for button in profile.buttons %}
+          <a class="home-button" href="{{ button.url }}" target="_blank" rel="noopener">
+            <i class="{{ button.icon }}" aria-hidden="true"></i>
+            {{ button.label }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <p class="home-email">{{ profile.email }}</p>
+    </aside>
+
+    <article class="home-bio">
+      <p class="home-affiliation">
+        {%- for item in profile.affiliation -%}
+          {%- if item.url -%}
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.text }}</a>
+          {%- else -%}
+            {{ item.text }}
+          {%- endif -%}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor %}
+        <span class="home-period">({{ profile.period }})</span>
+      </p>
+
+      {{ content }}
+    </article>
+  </div>
+
+  {% assign lang = page.lang | default: site.lang %}
+  {% if site.data.experience %}
+    <section class="home-experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        {% for item in site.data.experience %}
+          {% assign text = item[lang] %}
+          {% if text %}
+            <li class="timeline-item">
+              <span class="timeline-period">{{ item.period }}</span>
+              <div class="timeline-body">
+                <span class="timeline-role">{{ text.role }}</span>
+                <span class="timeline-org">
+                  {%- if item.url -%}
+                    <a href="{{ item.url }}" target="_blank" rel="noopener">{{ text.org }}</a>
+                  {%- else -%}
+                    {{ text.org }}
+                  {%- endif -%}
+                </span>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+</div>

@@ -1,0 +1,336 @@
+/*******************************************************************************
+ * Site-specific overrides
+ * Pretendard everywhere, monochrome (black & white) palette, minimal tone.
+ ******************************************************************************/
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+$font-stack:
+  "Pretendard",
+  -apple-system,
+  BlinkMacSystemFont,
+  system-ui,
+  "Apple SD Gothic Neo",
+  "Noto Sans KR",
+  "Malgun Gothic",
+  sans-serif;
+
+/* Palette ------------------------------------------------------------------ */
+
+:root {
+  --global-bg-color: #ffffff;
+  --global-text-color: #111111;
+  --global-text-color-light: #6b6b6b;
+  --global-theme-color: #111111;
+  --global-hover-color: #6b6b6b;
+  --global-hover-text-color: #ffffff;
+  --global-divider-color: rgba(0, 0, 0, 0.1);
+  --global-card-bg-color: #ffffff;
+  --global-code-bg-color: rgba(0, 0, 0, 0.04);
+  --global-footer-bg-color: #ffffff;
+  --global-footer-text-color: #6b6b6b;
+  --global-footer-link-color: #111111;
+  --global-highlight-color: #111111;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #111111;
+  --global-text-color: #ececec;
+  --global-text-color-light: #9a9a9a;
+  --global-theme-color: #ececec;
+  --global-hover-color: #9a9a9a;
+  --global-hover-text-color: #111111;
+  --global-divider-color: rgba(255, 255, 255, 0.12);
+  --global-card-bg-color: #1a1a1a;
+  --global-code-bg-color: rgba(255, 255, 255, 0.06);
+  --global-footer-bg-color: #111111;
+  --global-footer-text-color: #9a9a9a;
+  --global-footer-link-color: #ececec;
+  --global-highlight-color: #ececec;
+}
+
+/* Typography --------------------------------------------------------------- */
+
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar,
+.navbar-brand,
+.nav-link,
+.dropdown-item,
+button,
+input,
+select,
+textarea {
+  font-family: $font-stack;
+}
+
+body {
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Links: same color as text, thin underline */
+a,
+table.table a {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--global-text-color-light);
+
+  &:hover {
+    color: var(--global-hover-color);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Navbar ------------------------------------------------------------------- */
+
+#navbar,
+.navbar {
+  background-color: var(--global-bg-color) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.navbar.navbar-light {
+  a {
+    text-decoration: none;
+  }
+
+  .navbar-brand {
+    font-weight: 700;
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    font-weight: 500;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 700;
+    color: var(--global-text-color);
+  }
+}
+
+/* Scroll progress bar in monochrome */
+progress::-webkit-progress-value {
+  background-color: var(--global-text-color) !important;
+}
+
+progress::-moz-progress-bar {
+  background-color: var(--global-text-color) !important;
+}
+
+/* Footer ------------------------------------------------------------------- */
+
+footer,
+footer.fixed-bottom,
+footer.sticky-bottom {
+  background-color: var(--global-footer-bg-color) !important;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.8rem;
+}
+
+/* Home (about) page -------------------------------------------------------- */
+
+.home-header {
+  margin: 1.5rem 0 2.5rem;
+}
+
+.home-name {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.home-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  figure {
+    margin: 0;
+  }
+
+  .home-photo {
+    display: block;
+    width: 240px;
+    height: 240px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+  }
+}
+
+.home-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--global-text-color);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--global-text-color);
+  text-decoration: none !important;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  i {
+    color: inherit;
+  }
+
+  &:hover {
+    background-color: var(--global-text-color);
+    color: var(--global-bg-color);
+  }
+}
+
+.home-email {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+}
+
+.home-affiliation {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+
+  .home-period {
+    font-weight: 400;
+    color: var(--global-text-color-light);
+  }
+}
+
+.home-bio p {
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 767.98px) {
+  .home-header {
+    margin: 0.5rem 0 1.75rem;
+    text-align: center;
+  }
+
+  .home-name {
+    font-size: 2.25rem;
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .home-profile .home-photo {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Experience timeline ------------------------------------------------------ */
+
+.home-experience {
+  margin-top: 3.5rem;
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 1px solid var(--global-divider-color);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.5rem 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.25rem - 4px);
+    top: 1.05rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--global-text-color);
+  }
+}
+
+.timeline-period {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--global-text-color-light);
+  padding-top: 0.1rem;
+}
+
+.timeline-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-role {
+  font-weight: 600;
+}
+
+.timeline-org {
+  font-size: 0.92rem;
+  color: var(--global-text-color-light);
+
+  a {
+    color: inherit;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .timeline-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}

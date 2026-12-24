@@ -1,0 +1,20 @@
+# Language-independent profile facts used by _layouts/home.liquid.
+# Text that differs by language is keyed by language code (ko, en) and picked by the page's `lang`.
+
+name: Seonggeun Ahn
+image: 202604_sgahn_profile.jpg # in assets/img/
+email: boy0073693@gmail.com # shown as plain text, not a button
+
+buttons:
+  - label: LinkedIn
+    icon: fa-brands fa-linkedin
+    url: https://www.linkedin.com/in/seonggeun-ahn/
+  - label: Instagram
+    icon: fa-brands fa-instagram
+    url: https://www.instagram.com/sg_ahn3693/
+
+affiliation:
+  - text: UNIST AIGS
+  - text: AGA Lab
+    url: https://aga-lab-ai.github.io/
+period: 2026.07 ~
