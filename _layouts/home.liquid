@@ -4,13 +4,16 @@ layout: default
 {%- comment -%}
   Two-column home page: profile (photo, buttons, email) on the left, bio on the right.
   Stacks into one column on small screens (see _sass/_custom.scss, .home-*).
-  Facts come from _data/profile.yml; the bio is the page content, so another language
-  only needs a new page with this layout and its own `lang`.
+  Facts come from _data/profile.yml. The bio comes from _includes/bio/<code>.md for each
+  entry in `page.bio_languages` (first one shown by default, EN | KOR switch above it);
+  without that list, the page content is used instead.
 {%- endcomment -%}
 {% assign profile = site.data.profile %}
 <div class="home">
   <header class="home-header">
-    <h1 class="home-name">{{ profile.name }}</h1>
+    <h1 class="home-name">
+      <span class="home-name-first">{{ site.first_name }}</span> {{ site.last_name }}
+    </h1>
   </header>
 
   <div class="home-grid">
@@ -46,7 +49,73 @@ layout: default
         <span class="home-period">({{ profile.period }})</span>
       </p>
 
-      {{ content }}
+      {% if page.bio_languages %}
+        {% if page.bio_languages.size > 1 %}
+          <div class="bio-switch" role="group" aria-label="Language">
+            {% for bio_lang in page.bio_languages %}
+              <button
+                type="button"
+                class="bio-switch-button"
+                data-bio-lang="{{ bio_lang.code }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                {{ bio_lang.label }}
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% for bio_lang in page.bio_languages %}
+          {% capture bio_text %}{% include bio/{{ bio_lang.code }}.md %}{% endcapture %}
+          <div
+            class="bio-text"
+            lang="{{ bio_lang.code }}"
+            data-bio-lang="{{ bio_lang.code }}"
+            {% unless forloop.first %}
+              hidden
+            {% endunless %}
+          >
+            {{ bio_text | markdownify }}
+          </div>
+        {% endfor %}
+
+        <script>
+          (function () {
+            var KEY = 'bio-lang';
+            var buttons = document.querySelectorAll('.bio-switch-button');
+            var texts = document.querySelectorAll('.bio-text');
+
+            function show(code) {
+              var found = false;
+              texts.forEach(function (t) {
+                var match = t.dataset.bioLang === code;
+                t.hidden = !match;
+                found = found || match;
+              });
+              if (!found) return;
+              buttons.forEach(function (b) {
+                b.setAttribute('aria-pressed', b.dataset.bioLang === code ? 'true' : 'false');
+              });
+            }
+
+            buttons.forEach(function (b) {
+              b.addEventListener('click', function () {
+                show(b.dataset.bioLang);
+                try {
+                  localStorage.setItem(KEY, b.dataset.bioLang);
+                } catch (e) {}
+              });
+            });
+
+            try {
+              var saved = localStorage.getItem(KEY);
+              if (saved) show(saved);
+            } catch (e) {}
+          })();
+        </script>
+      {% else %}
+        {{ content }}
+      {% endif %}
     </article>
   </div>
 

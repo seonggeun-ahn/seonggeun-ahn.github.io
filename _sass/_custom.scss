@@ -118,10 +118,6 @@ table.table a {
     text-decoration: none;
   }
 
-  .navbar-brand {
-    font-weight: 700;
-  }
-
   .navbar-nav .nav-item .nav-link {
     font-weight: 500;
   }
@@ -157,12 +153,17 @@ footer.sticky-bottom {
   margin: 1.5rem 0 2.5rem;
 }
 
+/* Same split as the template: first name bold, last name light */
 .home-name {
   font-size: 3rem;
-  font-weight: 800;
+  font-weight: 300;
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin: 0;
+
+  .home-name-first {
+    font-weight: 700;
+  }
 }
 
 .home-grid {
@@ -264,6 +265,35 @@ footer.sticky-bottom {
     width: 180px;
     height: 180px;
   }
+}
+
+/* EN | KOR switch above the bio */
+.bio-switch {
+  display: inline-flex;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--global-text-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bio-switch-button {
+  padding: 0.2rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--global-text-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    background-color: var(--global-text-color);
+    color: var(--global-bg-color);
+  }
+}
+
+.bio-text p {
+  margin-bottom: 1.1rem;
 }
 
 /* Experience timeline ------------------------------------------------------ */
