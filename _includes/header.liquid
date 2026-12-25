@@ -1,4 +1,17 @@
 <header>
+  <script>
+    // Site language (EN default, KOR on request). Set before the page body renders so
+    // elements marked .lang-en / .lang-ko never flash in the wrong language.
+    (function () {
+      var lang = 'en';
+      try {
+        lang = localStorage.getItem('site-lang') || localStorage.getItem('bio-lang') || 'en';
+      } catch (e) {}
+      if (lang !== 'ko') lang = 'en';
+      document.documentElement.setAttribute('data-site-lang', lang);
+      document.documentElement.lang = lang;
+    })();
+  </script>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
@@ -132,6 +145,13 @@
               </button>
             </li>
           {% endif %}
+          <!-- Site language -->
+          <li class="nav-item lang-switch-item">
+            <div class="pill-switch lang-switch" role="group" aria-label="Language">
+              <button type="button" class="pill-switch-button" data-site-lang-set="en" aria-pressed="true">EN</button>
+              <button type="button" class="pill-switch-button" data-site-lang-set="ko" aria-pressed="false">KOR</button>
+            </div>
+          </li>
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">
@@ -146,6 +166,29 @@
       </div>
     </div>
   </nav>
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('[data-site-lang-set]');
+      function sync() {
+        var lang = document.documentElement.getAttribute('data-site-lang');
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.dataset.siteLangSet === lang ? 'true' : 'false');
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var lang = b.dataset.siteLangSet;
+          document.documentElement.setAttribute('data-site-lang', lang);
+          document.documentElement.lang = lang;
+          try {
+            localStorage.setItem('site-lang', lang);
+          } catch (e) {}
+          sync();
+        });
+      });
+      sync();
+    })();
+  </script>
   {% if site.enable_progressbar %}
     <!-- Scrolling Progress Bar -->
     <progress id="progress" value="0">

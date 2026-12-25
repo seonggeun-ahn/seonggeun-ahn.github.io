@@ -1,15 +1,21 @@
 # Experience timeline on the home page (_layouts/home.liquid), newest first.
-# Text is keyed by language code and picked by the page's `lang`; add `en:` blocks for an English page.
+# Text is keyed by language code (see _data/languages.yml); the header EN | KOR switch picks one.
 
 - period: 2026.07 ~
   url: https://aga-lab-ai.github.io/
   ko:
     role: 대학원 연구원
     org: AGA Lab, UNIST 인공지능대학원
+  en:
+    role: Graduate Researcher
+    org: AGA Lab, UNIST AIGS
 
 - period: 2026.02 ~ 2026.06
   url: https://cheiron.bio/
   ko:
+    role: Business Operations Manager
+    org: Cheiron
+  en:
     role: Business Operations Manager
     org: Cheiron
 
@@ -18,31 +24,49 @@
   ko:
     role: 제12대 총학생회장
     org: UNIST 학부 총학생회
+  en:
+    role: 12th President
+    org: UNIST Undergraduate Student Council
 
 - period: 2024.07 ~ 2025.02
   url: https://sites.google.com/view/unistdme
   ko:
     role: 학부 연구인턴
     org: Data-driven Management Engineering Lab, UNIST 경영과학부
+  en:
+    role: Undergraduate Research Intern
+    org: UNIST Data-driven Management Engineering Lab, UNIST SBA
 
 - period: 2024.07 ~ 2024.12
   ko:
     role: 디자이너
+    org: Troja
+  en:
+    role: Designer
     org: Troja
 
 - period: 2024.02 ~ 2024.04
   ko:
     role: 사진 디렉터
     org: UNIST 기숙사 식당 벽면 디자인 리뉴얼
+  en:
+    role: Photographic Director
+    org: UNIST Dormitory Restaurant Wall Design Renewal
 
 - period: 2023.03 ~ 2024.03
   ko:
     role: 비상대책위원장
     org: UNIST 정보바이오융합대학 학생회
+  en:
+    role: Chairman of the Emergency Management Committee
+    org: UNIST College of Information and Biotechnology Council
 
 - period: 2023.01 ~ 2023.03
   ko:
     role: 디자인 인턴
+    org: TheLoad
+  en:
+    role: Design Intern
     org: TheLoad
 
 - period: 2022.01 ~ 2023.06
@@ -50,8 +74,14 @@
   ko:
     role: 학부 연구인턴
     org: Financial Engineering Lab, UNIST 산업공학과
+  en:
+    role: Undergraduate Research Intern
+    org: UNIST Financial Engineering Lab, UNIST IE
 
 - period: 2022.01 ~ 2022.09
   ko:
     role: 비상대책위원장
     org: UNIST 학부 총학생회
+  en:
+    role: Chairman of the Emergency Management Committee
+    org: UNIST Undergraduate Student Council

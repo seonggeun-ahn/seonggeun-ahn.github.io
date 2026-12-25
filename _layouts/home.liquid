@@ -5,8 +5,8 @@ layout: default
   Two-column home page: profile (photo, buttons, email) on the left, bio on the right.
   Stacks into one column on small screens (see _sass/_custom.scss, .home-*).
   Facts come from _data/profile.yml. The bio comes from _includes/bio/<code>.md for each
-  entry in `page.bio_languages` (first one shown by default, EN | KOR switch above it);
-  without that list, the page content is used instead.
+  entry in `page.bio_languages`, and experience text from _data/experience.yml per language;
+  every language is rendered and the site-wide EN | KOR switch in the header picks one.
 {%- endcomment -%}
 {% assign profile = site.data.profile %}
 <div class="home">
@@ -15,6 +15,7 @@ layout: default
       <span class="home-name-first">{{ site.first_name }}</span> {{ site.last_name }}
     </h1>
   </header>
+  <script defer src="{{ '/assets/js/playground/molecule.js' | relative_url }}"></script>
 
   <div class="home-grid">
     <aside class="home-profile">
@@ -34,6 +35,21 @@ layout: default
       </div>
 
       <p class="home-email">{{ profile.email }}</p>
+
+      {% comment %} Live molecules (assets/js/playground/molecule.js): rub them to heat them up. {% endcomment %}
+      <div class="home-molecules">
+        <div class="home-molecule-row">
+          {% for m in site.data.profile.molecules %}
+            <figure class="home-molecule" data-molecule data-molecule-compact data-molecule-system="{{ m.system }}">
+              <div data-playground="molecule"></div>
+            </figure>
+          {% endfor %}
+        </div>
+        <p class="home-molecules-hint">
+          <span class="lang-en" lang="en">Rub the <a href="{{ '/molecule/' | relative_url }}#lj13">LJ13</a> molecule to heat it up 🔥</span>
+          <span class="lang-ko" lang="ko"><a href="{{ '/molecule/' | relative_url }}#lj13">LJ13</a> 분자를 문지르면 뜨거워져요 🔥</span>
+        </p>
+      </div>
     </aside>
 
     <article class="home-bio">
@@ -50,97 +66,41 @@ layout: default
       </p>
 
       {% if page.bio_languages %}
-        {% if page.bio_languages.size > 1 %}
-          <div class="bio-switch" role="group" aria-label="Language">
-            {% for bio_lang in page.bio_languages %}
-              <button
-                type="button"
-                class="bio-switch-button"
-                data-bio-lang="{{ bio_lang.code }}"
-                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-              >
-                {{ bio_lang.label }}
-              </button>
-            {% endfor %}
-          </div>
-        {% endif %}
-
         {% for bio_lang in page.bio_languages %}
           {% capture bio_text %}{% include bio/{{ bio_lang.code }}.md %}{% endcapture %}
-          <div
-            class="bio-text"
-            lang="{{ bio_lang.code }}"
-            data-bio-lang="{{ bio_lang.code }}"
-            {% unless forloop.first %}
-              hidden
-            {% endunless %}
-          >
+          <div class="bio-text lang-{{ bio_lang.code }}" lang="{{ bio_lang.code }}">
             {{ bio_text | markdownify }}
           </div>
         {% endfor %}
-
-        <script>
-          (function () {
-            var KEY = 'bio-lang';
-            var buttons = document.querySelectorAll('.bio-switch-button');
-            var texts = document.querySelectorAll('.bio-text');
-
-            function show(code) {
-              var found = false;
-              texts.forEach(function (t) {
-                var match = t.dataset.bioLang === code;
-                t.hidden = !match;
-                found = found || match;
-              });
-              if (!found) return;
-              buttons.forEach(function (b) {
-                b.setAttribute('aria-pressed', b.dataset.bioLang === code ? 'true' : 'false');
-              });
-            }
-
-            buttons.forEach(function (b) {
-              b.addEventListener('click', function () {
-                show(b.dataset.bioLang);
-                try {
-                  localStorage.setItem(KEY, b.dataset.bioLang);
-                } catch (e) {}
-              });
-            });
-
-            try {
-              var saved = localStorage.getItem(KEY);
-              if (saved) show(saved);
-            } catch (e) {}
-          })();
-        </script>
       {% else %}
         {{ content }}
       {% endif %}
     </article>
   </div>
 
-  {% assign lang = page.lang | default: site.lang %}
   {% if site.data.experience %}
     <section class="home-experience">
       <h2>Experience</h2>
       <ol class="timeline">
         {% for item in site.data.experience %}
-          {% assign text = item[lang] %}
-          {% if text %}
-            <li class="timeline-item">
-              <span class="timeline-period">{{ item.period }}</span>
-              <div class="timeline-body">
-                <span class="timeline-role">{{ text.role }}</span>
-                <span class="timeline-org">
-                  {%- if item.url -%}
-                    <a href="{{ item.url }}" target="_blank" rel="noopener">{{ text.org }}</a>
-                  {%- else -%}
-                    {{ text.org }}
-                  {%- endif -%}
-                </span>
-              </div>
-            </li>
-          {% endif %}
+          <li class="timeline-item">
+            <span class="timeline-period">{{ item.period }}</span>
+            {% for code in site.data.languages %}
+              {% assign text = item[code] %}
+              {% if text %}
+                <div class="timeline-body lang-{{ code }}" lang="{{ code }}">
+                  <span class="timeline-role">{{ text.role }}</span>
+                  <span class="timeline-org">
+                    {%- if item.url -%}
+                      <a href="{{ item.url }}" target="_blank" rel="noopener">{{ text.org }}</a>
+                    {%- else -%}
+                      {{ text.org }}
+                    {%- endif -%}
+                  </span>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </li>
         {% endfor %}
       </ol>
     </section>

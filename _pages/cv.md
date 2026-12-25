@@ -11,4 +11,5 @@ nav_new_tab: true
 redirect: /assets/pdf/CV_SeonggeunAhn_202612.pdf
 ---
 
-CV PDF로 이동합니다. 자동으로 열리지 않으면 [여기]({{ '/assets/pdf/CV_SeonggeunAhn_202612.pdf' | relative_url }})를 눌러주세요.
+<p class="lang-en" lang="en">Opening the CV PDF. If it does not open, <a href="{{ '/assets/pdf/CV_SeonggeunAhn_202612.pdf' | relative_url }}">click here</a>.</p>
+<p class="lang-ko" lang="ko">CV PDF로 이동합니다. 자동으로 열리지 않으면 <a href="{{ '/assets/pdf/CV_SeonggeunAhn_202612.pdf' | relative_url }}">여기</a>를 눌러주세요.</p>

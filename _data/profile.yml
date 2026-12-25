@@ -18,3 +18,7 @@ affiliation:
   - text: AGA Lab
     url: https://aga-lab-ai.github.io/
 period: 2026.07 ~
+
+# Live molecules under the photo (assets/js/playground/molecule.js); rub to heat.
+molecules:
+  - system: lj13
