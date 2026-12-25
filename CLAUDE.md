@@ -2,6 +2,32 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## This site: seonggeun-ahn.github.io (read first)
+
+This repo is Seonggeun Ahn's personal site, created from the al-folio template. These notes take precedence over the template guidance below wherever they disagree.
+
+**Working rules from the site owner**
+
+- Always reply in Korean (code, paths and commit messages may stay in English).
+- Commit and push only when the owner asks.
+- Before deleting any file, list it and wait for confirmation.
+- Ask instead of guessing when something is unclear or needs a decision.
+- Locally, the owner runs the preview server; do not start `jekyll serve` yourself. In a cloud session, verify with a build to a scratch folder or on the live site after a push.
+- In Korean prose on the site, do not use the long dash (—).
+
+**Where things are**
+
+- Deployment: `url: https://seonggeun-ahn.github.io` with an **empty** `baseurl`. The `/al-folio` baseurl described in AGENTS.md is the template's and does not apply here. Pushing to `main` deploys via `.github/workflows/deploy.yml` to `gh-pages`.
+- Look: black-and-white minimal, Pretendard everywhere, dark mode kept. Site styles live in `assets/_sass/_custom.scss` (not `_sass/`): jekyll-cache-bust hashes `assets/_sass/` for `main.css?v=...`, so styles elsewhere would leave browsers on stale CSS.
+- Menu: About, CV (opens the PDF in a new tab via `nav_url`), Molecule. Other template pages stay hidden (`nav: false`).
+- About: `_layouts/home.liquid`, `_data/profile.yml`, `_data/experience.yml` (ko/en per entry), bio text in `_includes/bio/en.md` and `ko.md`. A live LJ13 under the photo heats up when rubbed.
+- Languages: the header EN | KOR switch (EN default) shows `.lang-en` or `.lang-ko` copies site-wide; codes in `_data/languages.yml`. Menu labels stay in English.
+- Molecule page: `_pages/molecule.md` and `assets/js/playground/molecule.js` (DW4 2D, LJ13 and LJ55 3D, energy panel, `#lj13` links). Script URLs use `| bust_file_cache`.
+- Local overrides of theme files: `_includes/header.liquid` and `assets/css/main.scss`. After editing them run `bundle exec al-folio upgrade overrides accept <path>` and commit `.al-folio-overrides.yml`.
+- Template CI that only applies upstream is guarded or disabled (Lighthouse Badger); Ruby is pinned to `3.3` in workflows.
+
+## Template guidance (al-folio)
+
 @AGENTS.md
 
 `AGENTS.md` (imported above) is the **authoritative** agent entry point: change routing, the stop sign for gem-owned paths, the three silent failure modes, and the validated command set. Keep it short and ecosystem-neutral. Cross-repo architecture — the wrapper/tag/gem delegation table, feature gating, the v1 config contract, local overrides — lives in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); area-to-gem ownership lives in [`docs/BOUNDARIES.md`](docs/BOUNDARIES.md).
