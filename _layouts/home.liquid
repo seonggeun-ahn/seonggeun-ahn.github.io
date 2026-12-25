@@ -3,7 +3,7 @@ layout: default
 ---
 {%- comment -%}
   Two-column home page: profile (photo, buttons, email) on the left, bio on the right.
-  Stacks into one column on small screens (see _sass/_custom.scss, .home-*).
+  Stacks into one column on small screens (see assets/_sass/_custom.scss, .home-*).
   Facts come from _data/profile.yml. The bio comes from _includes/bio/<code>.md for each
   entry in `page.bio_languages`, and experience text from _data/experience.yml per language;
   every language is rendered and the site-wide EN | KOR switch in the header picks one.
@@ -15,7 +15,7 @@ layout: default
       <span class="home-name-first">{{ site.first_name }}</span> {{ site.last_name }}
     </h1>
   </header>
-  <script defer src="{{ '/assets/js/playground/molecule.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/playground/molecule.js' | relative_url | bust_file_cache }}"></script>
 
   <div class="home-grid">
     <aside class="home-profile">

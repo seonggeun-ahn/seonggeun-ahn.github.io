@@ -103,4 +103,4 @@ nav_order: 2
   </p>
 </div>
 
-<script defer src="{{ '/assets/js/playground/molecule.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/playground/molecule.js' | relative_url | bust_file_cache }}"></script>

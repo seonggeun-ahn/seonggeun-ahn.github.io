@@ -298,6 +298,10 @@ defaults:
 
 sass:
   style: compressed
+  # Site styles live in assets/_sass/ (not _sass/) because jekyll-cache-bust hashes that
+  # folder for main.css?v=...; keeping them there makes every style change bust browser caches.
+  load_paths:
+    - assets/_sass
 
 # -----------------------------------------------------------------------------
 # Jekyll Minifier
