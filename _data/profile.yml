@@ -2,7 +2,7 @@
 # Text that differs by language is keyed by language code (ko, en) and picked by the page's `lang`.
 
 name: Seonggeun Ahn
-image: 202604_sgahn_profile.jpg # in assets/img/
+image: 202612_sgahn_profile.jpg # in assets/img/
 email: boy0073693@gmail.com # shown as plain text, not a button
 
 buttons:
