@@ -232,6 +232,17 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  # Unused template pages; delete a line to publish that page again.
+  - _pages/blog.md
+  - _pages/books.md
+  - _pages/dropdown.md
+  - _pages/news.md
+  - _pages/plugins.md
+  - _pages/profiles.md
+  - _pages/projects.md
+  - _pages/publications.md
+  - _pages/repositories.md
+  - _pages/teaching.md
   - purgecss.config.js
   - README.md
   - readme_preview/
