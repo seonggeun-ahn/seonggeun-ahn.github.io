@@ -295,6 +295,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "googleefe186dd0c0cc13f.html" # Google Search Console ownership file; keep it in place
+    values:
+      sitemap: false
 
 sass:
   style: compressed
